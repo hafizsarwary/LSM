@@ -1,0 +1,351 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Group 20 - Land Use Layers</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/custom-styles.css" />
+
+    <style>
+        /* Gallery Layout */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+        }
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+        /* Lightbox (Fullscreen Image View) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 28px;
+            color: #0c111d;
+            background: #f5f7fb;
+            border-radius: 999px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="left-sidebar is-preload">
+    <div id="page-wrapper">
+
+        <!-- Header -->
+        <header id="header">
+            <h1 id="logo"><a href="../index.html">INFORMATION</a></h1>
+            <nav id="nav"> 
+                <ul>
+                    <li class="current"><a href="../index.html">HOME</a></li>
+                    <li class="current"><a href="page2.html">INFO</a></li>
+                    <li class="current"><a href="webgis.html">WebMap</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <article id="main">
+
+            <header class="special container">
+                <h2>Here you <strong>can access different layers with their legends!</strong></h2>
+                <p>Click on any map to view it in full size.</p>
+            </header>
+
+            <!-- Gallery Section -->
+			<div class="gallery">
+				<img src="../images/ASPECT.png" alt="ASPECT" onclick="openLightbox(this.src)">
+				<img src="../images/CONFIDENCE.png" alt="VCONFIDENCE" onclick="openLightbox(this.src)">
+				<img src="../images/DTM.png" alt="DTM" onclick="openLightbox(this.src)">
+				<img src="../images/FAULTS.png" alt="FAULTS" onclick="openLightbox(this.src)">
+				<img src="../images/LandslideSusceptibilityMap_reclass.png" alt="LandslideSusceptibilityMap_reclass" onclick="openLightbox(this.src)">
+				<img src="../images/SusceptibilityMap.png" alt="SusceptibilityMap" onclick="openLightbox(this.src)">
+				<img src="../images/NDVI.png" alt="NDVI" onclick="openLightbox(this.src)">
+				<img src="../images/PROFILE.png" alt="pROFILE" onclick="openLightbox(this.src)">
+				<img src="../images/no land slide.png" alt="Urban Expansion Map" onclick="openLightbox(this.src)">
+				<img src="../images/PEOPLE.png" alt="people" onclick="openLightbox(this.src)">
+				<img src="../images//SLOPE.png" alt="slope Map" onclick="openLightbox(this.src)">
+            </div>
+
+			
+            <!-- Lightbox (Fullscreen Image View) -->
+            <div class="lightbox" id="lightbox">
+                <span class="close-btn" onclick="closeLightbox()">&times;</span>
+                <img id="lightbox-img" src="" alt="Large View">
+            </div>
+
+            <!-- Additional Information -->
+            <div class="wrapper style1 container special">
+                <div class="row">
+                    <div class="col-4 col-12-narrower">
+                        <div>
+                            <header>
+                                <h3>Types of Land Slides</h3>
+                            </header>
+                            <p>Falls, slides, flows, topples, and spreads.</p>
+                            <footer>
+                                <ul class="buttons">
+                                    <li><a href="#" class="button small">Learn More</a></li>
+                                </ul>
+                            </footer>
+                        </div>
+                    </div>
+                    <div class="col-4 col-12-narrower">
+                        <div>
+                            <header>
+                                <h3>Why Do Landslides Happen?</h3>
+                            </header>
+                            <p>Landslides occur due to gravity acting on unstable slopes, often triggered by rain, earthquakes, or human activities.</p>
+                            <footer>
+                                <ul class="buttons">
+                                    <li><a href="#" class="button small">Learn More</a></li>
+                                </ul>
+                            </footer>
+                        </div>
+                    </div>
+                    <div class="col-4 col-12-narrower">
+                        <div>
+                            <header>
+                                <h3>Biggest Landslide Ever</h3>
+                            </header>
+                            <p>The Mount St. Helens landslide on May 18, 1980, was the largest recorded (~2.8 km³ of debris), triggering a volcanic eruption.</p>
+                            <footer>
+                                <ul class="buttons">
+                                    <li><a href="#" class="button small">Learn More</a></li>
+                                </ul>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project quick facts -->
+            <div class="wrapper style2 container special">
+                <header class="major">
+                    <h3>Project quick facts</h3>
+                </header>
+                <div class="row aln-center">
+                    <div class="col-3 col-12-narrower">
+                        <div class="box">
+                            <h4>47 km²</h4>
+                            <p>Alpine valleys and urban corridors modeled for landslide susceptibility.</p>
+                        </div>
+                    </div>
+                    <div class="col-3 col-12-narrower">
+                        <div class="box">
+                            <h4>82.75%</h4>
+                            <p>Random Forest accuracy using curated training/testing points.</p>
+                        </div>
+                    </div>
+                    <div class="col-3 col-12-narrower">
+                        <div class="box">
+                            <h4>13 layers</h4>
+                            <p>Terrain, hydro, land use, vegetation, curvature, faults, population.</p>
+                        </div>
+                    </div>
+                    <div class="col-3 col-12-narrower">
+                        <div class="box">
+                            <h4>97 people</h4>
+                            <p>Residents flagged in very high-risk susceptibility zones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data & methods -->
+            <div class="wrapper style3 container special">
+                <header class="major">
+                    <h3>Data & methods overview</h3>
+                </header>
+                <div class="row">
+                    <div class="col-6 col-12-narrower">
+                        <div class="box">
+                            <h4>Data sources</h4>
+                            <ul>
+                                <li>DTM, slope, aspect, plan/profile curvature</li>
+                                <li>Land use (DUSAF), NDVI, population density</li>
+                                <li>Hydrography (rivers), roads, faults</li>
+                                <li>Landslide inventory and susceptibility surfaces</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-6 col-12-narrower">
+                        <div class="box">
+                            <h4>Processing</h4>
+                            <ul>
+                                <li>Clipping, reprojection, resampling to common grid</li>
+                                <li>Feature engineering for curvature, distance to roads/rivers</li>
+                                <li>Random Forest classification with balanced training</li>
+                                <li>Validation against inventory; confusion matrix + accuracy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Methodology -->
+            <div class="wrapper style1 container special">
+                <header class="major">
+                    <h3>Methodology</h3>
+                </header>
+                <p><strong>Goal:</strong> Generate a Landslide Susceptibility Map (LSM) using machine learning and quantify population exposure. Results are published in the WebGIS for interactive exploration.</p>
+                <h4>1) Data acquisition & preprocessing (QGIS)</h4>
+                <ul>
+                    <li><strong>Terrain derivatives</strong> from DTM (`dtm.tif`): Slope (`slope.tif`), Aspect (`aspect.tif`), Plan Curvature (`plan.tif`), Profile Curvature (`profile.tif`).</li>
+                    <li><strong>Thematic/proximity layers</strong>: Land use/Geology (`dusaf.tif`), distance to rivers (`rivers.tif`), distance to roads (`roads.tif`), distance to faults (`faults.tif`).</li>
+                    <li><strong>Sampling</strong>: Point Sampling Tool to extract environmental values for landslide and Non-Landslide Zone (NLZ) points (train/test).</li>
+                </ul>
+                <h4>2) Predictive modeling (Random Forest)</h4>
+                <ul>
+                    <li><strong>Algorithm/tools</strong>: Random Forest via Dzetsaka (QGIS).</li>
+                    <li><strong>Feature stack</strong>: Virtual raster combining all factors; sampled points used to train the classifier.</li>
+                    <li><strong>Output</strong>: Continuous probability map of landslide occurrence.</li>
+                    <li><strong>Validation</strong>: Error/Confusion Matrix on an independent test set.</li>
+                </ul>
+                <h4>3) Risk & exposure assessment</h4>
+                <ul>
+                    <li><strong>Reclassification</strong>: Probability map converted to discrete susceptibility classes (Low/Medium/High/Very High).</li>
+                    <li><strong>Exposure</strong>: Population totals computed per susceptibility class to quantify human risk.</li>
+                </ul>
+                <h4>4) WebGIS delivery (OpenLayers)</h4>
+                <ul>
+                    <li><strong>Framework</strong>: OpenLayers with basemap switching (e.g., OSM, imagery) and susceptibility overlay.</li>
+                    <li><strong>Controls</strong>: Scale line, mouse position, fullscreen; interactive popup for available features.</li>
+                    <li><strong>Site structure</strong>: Home (overview/objectives), WebGIS (interactive map), Results (Error Matrix and population exposure tables).</li>
+                </ul>
+            </div>
+
+            <!-- How to use the web map -->
+            <div class="wrapper style1 container special">
+                <header class="major">
+                    <h3>How to use the WebGIS</h3>
+                </header>
+                <ol style="text-align:left;">
+                    <li>Pick a base map (OSM, Carto, Esri Imagery, Bing, Stadia).</li>
+                    <li>Select a local TIFF overlay to visualize a specific analytical layer.</li>
+                    <li>Click features (when available) to view attributes in the popup.</li>
+                    <li>Use fullscreen and scale controls to inspect details.</li>
+                    <li>Note: Polimi geoserver is offline outside course hours; rely on local overlays.</li>
+                </ol>
+            </div>
+
+            <!-- Mitigation & planning pointers -->
+            <div class="wrapper style2 container special">
+                <header class="major">
+                    <h3>Mitigation & planning pointers</h3>
+                </header>
+                <div class="row aln-center">
+                    <div class="col-4 col-12-narrower">
+                        <div class="box">
+                            <h4>Prioritize hotspots</h4>
+                            <p>Focus on very high susceptibility cells near settlements and critical infrastructure.</p>
+                        </div>
+                    </div>
+                    <div class="col-4 col-12-narrower">
+                        <div class="box">
+                            <h4>Stabilize & monitor</h4>
+                            <p>Combine drainage, revegetation, retaining works, and sensors on critical slopes.</p>
+                        </div>
+                    </div>
+                    <div class="col-4 col-12-narrower">
+                        <div class="box">
+                            <h4>Plan safe growth</h4>
+                            <p>Steer development toward low-risk zones; enforce buffers along rivers/faults.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <ul class="copyright">
+                <li>&copy; LAB Project by Hafizullah Sarwary</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+            </ul>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/jquery.dropotron.min.js"></script>
+    <script src="/js/jquery.scrolly.min.js"></script>
+    <script src="/js/jquery.scrollex.min.js"></script>
+    <script src="/js/browser.min.js"></script>
+    <script src="/js/breakpoints.min.js"></script>
+    <script src="/js/util.js"></script>
+    <script src="/js/main.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Lightbox JavaScript -->
+    <script>
+        function openLightbox(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+
+        // Close on backdrop click or Escape key
+        document.getElementById("lightbox").addEventListener("click", function (e) {
+            if (e.target.id === "lightbox") closeLightbox();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeLightbox();
+        });
+    </script>
+
+</body>
+</html>

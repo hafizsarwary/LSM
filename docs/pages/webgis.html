@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>My WebGIS - Map</title>
+
+    <meta charset="utf-8">
+
+    <!--StyleSheets-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Static files are imported from public folder -->
+    
+
+    <!-- Modules are imported normally -->
+    
+  <script type="module" crossorigin src="../assets/webgis.748ff4a5.js"></script>
+  <link rel="stylesheet" href="../assets/webgis.5fd94eca.css">
+  <link rel="stylesheet" href="../assets/custom-styles.ffc5f7fc.css">
+</head>
+
+<body>
+    <div class="w-100 vh-100 position-relative">
+        <div class="floating-button">
+            <a href="../index.html" class="btn btn-primary">Go Home</a>
+        </div>
+
+        <div id="map"></div>
+        <div class="map-controls-card">
+            <div class="controls-header">Map Controls</div>
+            <div class="controls-section">
+                <label for="base-switch">Base Map</label>
+                <select id="base-switch" class="form-select form-select-sm">
+                    <option value="OpenStreetMap">OpenStreetMap</option>
+                    <option value="Carto Light">Carto Light</option>
+                    <option value="Carto Dark Matter">Carto Dark Matter</option>
+                    <option value="Esri World Imagery">Esri World Imagery</option>
+                    <option value="Bing Maps – Roads">Bing Maps – Roads</option>
+                    <option value="Bing Maps – Aerial">Bing Maps – Aerial</option>
+                    <option value="Stadia Watercolor">Stadia Watercolor</option>
+                    <option value="Stadia Toner">Stadia Toner</option>
+                </select>
+            </div>
+            <div class="controls-section">
+                <label for="overlay-switch">Overlay</label>
+                <select id="overlay-switch" class="form-select form-select-sm">
+                    <option value="">None</option>
+                    <option value="landslide_susceptibility" selected>Landslide Susceptibility</option>
+                    <option value="landslide_reclass">Landslide Reclass</option>
+                    <option value="aspect">Aspect</option>
+                    <option value="confidence">Confidence</option>
+                    <option value="dtm">DTM</option>
+                    <option value="dusaf">Land Use (DUSAF)</option>
+                    <option value="faults">Faults</option>
+                    <option value="ndvi">NDVI</option>
+                    <option value="plan">Plan Curvature</option>
+                    <option value="population">Population</option>
+                    <option value="profile">Profile Curvature</option>
+                    <option value="rivers">Rivers</option>
+                    <option value="roads">Roads</option>
+                    <option value="slope">Slope</option>
+                </select>
+            </div>
+            <div class="controls-note">
+                Polimi geoserver is unavailable outside course hours; remote layers will not load. Local TIFF overlays remain available.
+            </div>
+        </div>
+
+        <!--The structure for the popup-->
+        <div id="popup" class="ol-popup">
+            <a href="#" id="popup-closer" class="ol-popup-closer">&times;</a>
+            <div id="popup-content">
+            </div>
+        </div>
+    </div>
+
+    <!--Scripts-->
+    <script src="../js/jquery.min.js"></script>
+
+</body>
+
+</html>

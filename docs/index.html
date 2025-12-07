@@ -1,0 +1,225 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Group 20 | GeoRisk Atlas</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+		
+		
+		<link rel="stylesheet" href="./assets/main.1a410a79.css">
+		<link rel="stylesheet" href="./assets/custom-styles.ffc5f7fc.css">
+	</head>
+	<body class="index is-preload">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				<header id="header" class="alt glass-nav">
+					<h1 id="logo"><a href="index.html">GeoRisk Atlas</a></h1>
+					<nav id="nav"> 
+						<ul>
+							<li class="current"><a href="index.html">Home</a></li>
+							<li class="current"><a href="pages/page2.html">Case Studies</a></li>
+							<li class="current"><a href="pages/webgis.html">Web Map</a></li>
+						</ul>
+					</nav>
+				</header>
+
+			<!-- Banner -->
+			<section id="banner" class="custom-banner">
+				<div class="banner-gradient"></div>
+				<div class="container hero-grid">
+					<div class="hero-copy">
+						<p class="eyebrow">Landslide intelligence</p>
+						<h1>Group 20 • GeoRisk Atlas</h1>
+						<p class="lead">Multi-layer risk mapping, remote sensing insights, and on-demand web mapping for decision makers in Ticino.</p>
+						<div class="hero-actions">
+							<a class="btn btn-primary btn-lg" href="pages/webgis.html">Open Web Map</a>
+							<a class="btn btn-outline-light btn-lg" href="pages/page2.html">View case studies</a>
+						</div>
+						<div class="hero-meta">
+							<div><span class="meta-label">Accuracy</span><span class="meta-value">82.75%</span></div>
+							<div><span class="meta-label">Population at risk</span><span class="meta-value">97 people</span></div>
+							<div><span class="meta-label">Area</span><span class="meta-value">47 km²</span></div>
+						</div>
+					</div>
+					<div class="hero-visual">
+						<div class="glass-card">
+							<div class="hero-chip">Layer stack preview</div>
+							<div class="swiper mySwiper">
+								<div class="swiper-wrapper">
+									<div class="swiper-slide"><img src="./assets/SusceptibilityMap.140fc81d.png" alt="Susceptibility"></div>
+									<div class="swiper-slide"><img src="./assets/ASPECT.391b3be8.png" alt="Aspect"></div>
+									<div class="swiper-slide"><img src="./assets/LandslideSusceptibilityMap_reclass.8888179d.png" alt="Reclass"></div>
+									<div class="swiper-slide"><img src="./assets/CONFIDENCE.0dc11573.png" alt="Confidence"></div>
+									<div class="swiper-slide"><img src="./assets/DTM.bb833a8c.png" alt="DTM"></div>
+									<div class="swiper-slide"><img src="./assets/FAULTS.11dc2c9f.png" alt="Faults"></div>
+									<div class="swiper-slide"><img src="./assets/SLOPE.508bc9e1.png" alt="Slope"></div>
+									<div class="swiper-slide"><img src="images/RIVERS BUFFER.png" alt="Rivers"></div>
+									<div class="swiper-slide"><img src="./assets/no land slide.de3421e2.png" alt="No landslide"></div>
+									<div class="swiper-slide"><img src="./assets/PROFILE.5af4ad11.png" alt="Profile curvature"></div>
+								</div>
+								<div class="swiper-pagination"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Main -->
+				<article id="main">
+
+					<header class="container section-heading">
+						<p class="eyebrow">Context</p>
+						<h2>Landslide susceptibility in Ticino</h2>
+						<p class="lead">Italy is among the European countries most exposed to landslide hazards, with over 620,000 events recorded, impacting 23,700 km². Bellinzona and its alpine surroundings feature steep slopes and complex geology, making rainfall-driven failures a persistent risk. We blend remote sensing, terrain analytics, and machine learning to surface risk hot-spots and support mitigation.</p>
+					</header>
+
+					<!-- One -->
+						<section class="container methodology-grid">
+							<div class="method-card">
+								<p class="eyebrow">Study area & method</p>
+								<h3>47 km² modeled with ML + GIS</h3>
+								<p>The project maps 47 km² and a population of 2,364; 97 people reside in very high-risk zones. We combined QGIS processing and a Random Forest pipeline to reach 82.75% accuracy.</p>
+								<ul class="pill-list">
+									<li>Terrain & hydro layers</li>
+									<li>Land use & NDVI</li>
+									<li>Faults & curvature</li>
+								</ul>
+								<a class="btn btn-primary" href="https://youtu.be/7uoqAU0BZ4w" target="_blank" rel="noreferrer">Watch the overview</a>
+							</div>
+							<div class="method-card stack">
+								<div class="stat-block">
+									<p class="label">Data readiness</p>
+									<h4>Preprocessed & resampled</h4>
+									<p>Clipped, reprojected, resampled inputs with quality checks.</p>
+								</div>
+								<div class="stat-block">
+									<p class="label">Modeling</p>
+									<h4>Random Forest</h4>
+									<p>Curated training/testing points with feature importance for transparency.</p>
+								</div>
+								<div class="stat-block">
+									<p class="label">Outcome</p>
+									<h4>82.75% accuracy</h4>
+									<p>Actionable susceptibility surfaces for planners.</p>
+								</div>
+							</div>
+						</section>
+
+					<!-- Two -->
+						<section class="container cards-3">
+							<div class="info-card">
+								<p class="label">Data pipeline</p>
+								<h4>Preprocessed</h4>
+								<p>Clipped, reprojected, and resampled to a consistent grid before modeling.</p>
+							</div>
+							<div class="info-card">
+								<p class="label">Modeling</p>
+								<h4>Random Forest</h4>
+								<p>Curated training/testing points with feature importance for transparency.</p>
+							</div>
+							<div class="info-card">
+								<p class="label">Outcome</p>
+								<h4>High fidelity</h4>
+								<p>82.75% overall accuracy, with susceptibility classes ready for planning.</p>
+							</div>
+						</section>
+
+					<!-- Three -->
+						<section class="container gallery-grid">
+							<header class="section-heading compact">
+								<p class="eyebrow">Layer portfolio</p>
+								<h2>Key map layers</h2>
+							</header>
+							<div class="gallery-cards">
+								<div class="gallery-card">
+									<img src="./assets/SusceptibilityMap.140fc81d.png" alt="Susceptibility">
+									<div class="gallery-text">
+										<h4>Susceptibility</h4>
+										<p>Highlights areas prone to landslides across terrain, geology, and hydrology factors.</p>
+									</div>
+								</div>
+								<div class="gallery-card">
+									<img src="./assets/no land slide.de3421e2.png" alt="No landslide">
+									<div class="gallery-text">
+										<h4>Low-risk zones</h4>
+										<p>Identifies minimal-risk areas for safer land-use planning.</p>
+									</div>
+								</div>
+								<div class="gallery-card">
+									<img src="./assets/NDVI.bde354ee.png" alt="NDVI">
+									<div class="gallery-text">
+										<h4>NDVI</h4>
+										<p>Vegetation vitality used to refine surface stability insights.</p>
+									</div>
+								</div>
+								<div class="gallery-card">
+									<img src="./assets/ASPECT.391b3be8.png" alt="Aspect">
+									<div class="gallery-text">
+										<h4>Aspect</h4>
+										<p>Aspect-driven exposure and drainage patterns for slope analysis.</p>
+									</div>
+								</div>
+							</div>
+						</section>
+
+				</article>
+
+			<!-- CTA -->
+				<section id="cta" class="cta-modern">
+					<header>
+						<p class="eyebrow">Explore</p>
+						<h2>Go deeper with the Web Map & Case Studies</h2>
+						<p>Toggle base maps, stack overlays, and inspect attributes in the interactive WebGIS.</p>
+					</header>
+					<footer>
+						<ul class="buttons">
+							<li><a href="pages/webgis.html" class="button primary">Web Map</a></li>
+							<li><a href="pages/page2.html" class="button">Info</a></li>
+						</ul>
+					</footer>
+
+				</section>
+
+			<!-- Footer -->
+				<footer id="footer">
+
+					<ul class="copyright">
+						<li>&copy; GeoRisk Atlas — Group 20</li><li>Design tuned for geospatial storytelling</li>
+					</ul>
+
+				</footer>
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="./js/jquery.min.js"></script>
+		<script src="./js/jquery.dropotron.min.js"></script>
+		<script src="./js/jquery.scrolly.min.js"></script>
+		<script src="./js/jquery.scrollex.min.js"></script>
+		<script src="./js/browser.min.js"></script>
+		<script src="./js/breakpoints.min.js"></script>
+		<script src="./js/util.js"></script>
+		<script src="./js/main.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+		<script>
+			var swiper = new Swiper(".mySwiper", {
+				loop: true,
+				autoplay: {
+					delay: 4000,
+					disableOnInteraction: false,
+				},
+				pagination: {
+					el: ".swiper-pagination",
+					clickable: true,
+				},
+			});
+		</script>
+		
+	</body>
+</html>
