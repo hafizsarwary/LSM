@@ -257,7 +257,7 @@
                 <h4>4) WebGIS delivery (OpenLayers)</h4>
                 <ul>
                     <li><strong>Framework</strong>: OpenLayers with basemap switching (e.g., OSM, imagery) and susceptibility overlay.</li>
-                    <li><strong>Controls</strong>: Scale line, mouse position, fullscreen; interactive popup for available features.</li>
+                    <li><strong>Controls</strong>: Scale line, mouse position, fullscreen; local raster overlays.</li>
                     <li><strong>Site structure</strong>: Home (overview/objectives), WebGIS (interactive map), Results (Error Matrix and population exposure tables).</li>
                 </ul>
             </div>
@@ -268,11 +268,11 @@
                     <h3>How to use the WebGIS</h3>
                 </header>
                 <ol style="text-align:left;">
-                    <li>Pick a base map (OSM, Carto, Esri Imagery, Bing, Stadia).</li>
+                    <li>Pick a base map (OSM, Carto or Esri Imagery).</li>
                     <li>Select a local TIFF overlay to visualize a specific analytical layer.</li>
-                    <li>Click features (when available) to view attributes in the popup.</li>
+                    <li>Compare the original raster layers using the overlay selector.</li>
                     <li>Use fullscreen and scale controls to inspect details.</li>
-                    <li>Note: Polimi geoserver is offline outside course hours; rely on local overlays.</li>
+                    <li>The map serves local raster files and does not require the course GeoServer.</li>
                 </ol>
             </div>
 
@@ -315,14 +315,14 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/js/jquery.min.js"></script>
-    <script src="/js/jquery.dropotron.min.js"></script>
-    <script src="/js/jquery.scrolly.min.js"></script>
-    <script src="/js/jquery.scrollex.min.js"></script>
-    <script src="/js/browser.min.js"></script>
-    <script src="/js/breakpoints.min.js"></script>
-    <script src="/js/util.js"></script>
-    <script src="/js/main.js"></script>
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/jquery.dropotron.min.js"></script>
+    <script src="../js/jquery.scrolly.min.js"></script>
+    <script src="../js/jquery.scrollex.min.js"></script>
+    <script src="../js/browser.min.js"></script>
+    <script src="../js/breakpoints.min.js"></script>
+    <script src="../js/util.js"></script>
+    <script src="../js/main.js"></script>
 
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>

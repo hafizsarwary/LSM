@@ -76,7 +76,7 @@
         }
     </style>
   <link rel="stylesheet" href="../assets/page2.b39a95a2.css">
-  <link rel="stylesheet" href="../assets/main.1a410a79.css">
+  <link rel="stylesheet" href="../assets/main.c45ae30f.css">
   <link rel="stylesheet" href="../assets/custom-styles.ffc5f7fc.css">
 </head>
 <body class="left-sidebar is-preload">
@@ -233,17 +233,49 @@
                 </div>
             </div>
 
+            <!-- Methodology -->
+            <div class="wrapper style1 container special">
+                <header class="major">
+                    <h3>Methodology</h3>
+                </header>
+                <p><strong>Goal:</strong> Generate a Landslide Susceptibility Map (LSM) using machine learning and quantify population exposure. Results are published in the WebGIS for interactive exploration.</p>
+                <h4>1) Data acquisition & preprocessing (QGIS)</h4>
+                <ul>
+                    <li><strong>Terrain derivatives</strong> from DTM (`dtm.tif`): Slope (`slope.tif`), Aspect (`aspect.tif`), Plan Curvature (`plan.tif`), Profile Curvature (`profile.tif`).</li>
+                    <li><strong>Thematic/proximity layers</strong>: Land use/Geology (`dusaf.tif`), distance to rivers (`rivers.tif`), distance to roads (`roads.tif`), distance to faults (`faults.tif`).</li>
+                    <li><strong>Sampling</strong>: Point Sampling Tool to extract environmental values for landslide and Non-Landslide Zone (NLZ) points (train/test).</li>
+                </ul>
+                <h4>2) Predictive modeling (Random Forest)</h4>
+                <ul>
+                    <li><strong>Algorithm/tools</strong>: Random Forest via Dzetsaka (QGIS).</li>
+                    <li><strong>Feature stack</strong>: Virtual raster combining all factors; sampled points used to train the classifier.</li>
+                    <li><strong>Output</strong>: Continuous probability map of landslide occurrence.</li>
+                    <li><strong>Validation</strong>: Error/Confusion Matrix on an independent test set.</li>
+                </ul>
+                <h4>3) Risk & exposure assessment</h4>
+                <ul>
+                    <li><strong>Reclassification</strong>: Probability map converted to discrete susceptibility classes (Low/Medium/High/Very High).</li>
+                    <li><strong>Exposure</strong>: Population totals computed per susceptibility class to quantify human risk.</li>
+                </ul>
+                <h4>4) WebGIS delivery (OpenLayers)</h4>
+                <ul>
+                    <li><strong>Framework</strong>: OpenLayers with basemap switching (e.g., OSM, imagery) and susceptibility overlay.</li>
+                    <li><strong>Controls</strong>: Scale line, mouse position, fullscreen; local raster overlays.</li>
+                    <li><strong>Site structure</strong>: Home (overview/objectives), WebGIS (interactive map), Results (Error Matrix and population exposure tables).</li>
+                </ul>
+            </div>
+
             <!-- How to use the web map -->
             <div class="wrapper style1 container special">
                 <header class="major">
                     <h3>How to use the WebGIS</h3>
                 </header>
                 <ol style="text-align:left;">
-                    <li>Pick a base map (OSM, Carto, Esri Imagery, Bing, Stadia).</li>
+                    <li>Pick a base map (OSM, Carto or Esri Imagery).</li>
                     <li>Select a local TIFF overlay to visualize a specific analytical layer.</li>
-                    <li>Click features (when available) to view attributes in the popup.</li>
+                    <li>Compare the original raster layers using the overlay selector.</li>
                     <li>Use fullscreen and scale controls to inspect details.</li>
-                    <li>Note: Polimi geoserver is offline outside course hours; rely on local overlays.</li>
+                    <li>The map serves local raster files and does not require the course GeoServer.</li>
                 </ol>
             </div>
 
