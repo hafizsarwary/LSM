@@ -26,6 +26,6 @@ Large raster copies from earlier versions remain in the repository history. The 
 
 ## Credits
 
-Politecnico di Milano course project, Group 20. The original site credits Hafizullah Sarwary. The complete team list and individual roles still need to be recorded.
+Politecnico di Milano course project, Group 20. The original site credits Hafizullah Sarwary.
 
 HTML/CSS adapted from Twenty by HTML5 UP, under its attribution licence. OpenLayers/Vite setup adapted from the Polimi WebGIS course template. Basemap attribution appears on the map.
